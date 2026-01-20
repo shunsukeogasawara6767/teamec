@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="jp.co.internous.framepj.model.mapper.MstProductMapper">
+
+	<select id="findByCategoryAndProductName"
+		resultType="jp.co.internous.framepj.model.domain.MstProduct">
+
+		SELECT
+			id,
+			product_name,
+			product_name_kana,
+			product_description,
+			category_id,
+			price,
+			image_full_path,
+			release_date,
+			release_company,
+			created_at,
+			updated_at
+		FROM mst_product
+
+		<where>
+			<if test="category != null and category != 0">
+				category_id = #{category}
+			</if>
+
+			<if test="keywords != null and keywords.length > 0">
+				<if test="category != null and category != 0">
+					AND
+				</if>
+				(
+				<foreach collection="keywords" item="word" separator=" OR ">
+					product_name LIKE CONCAT('%', #{word}, '%')
+				</foreach>
+				)
+			</if>
+		</where>
+
+		ORDER BY id
+	</select>
+
+
+	<select id="findByProductName"
+		resultType="jp.co.internous.framepj.model.domain.MstProduct">
+
+		SELECT
+			id,
+			product_name,
+			product_name_kana,
+			product_description,
+			category_id,
+			price,
+			image_full_path,
+			release_date,
+			release_company,
+			created_at,
+			updated_at
+		FROM mst_product
+
+		<where>
+			<if test="keywords != null and keywords.length > 0">
+				<foreach collection="keywords" item="word" separator=" OR ">
+					product_name LIKE CONCAT('%', #{word}, '%')
+				</foreach>
+			</if>
+		</where>
+
+		ORDER BY id
+	</select>
+
+</mapper>
